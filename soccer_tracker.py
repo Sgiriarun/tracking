@@ -1,12 +1,3 @@
-#!/usr/bin/env python3
-# Soccer Ball Tracker — anti-ghost, uniform styling
-# - YOLOv8 for sports ball detection
-# - DeepSORT for ID consistency
-# - Draw ONLY on true detections (no predictions) to avoid ghosts
-# - Require k consecutive hits before showing a track
-# - All balls: GREEN bbox + RED center dot
-# - Optional "ACTION" label (fastest by smoothed speed), styling stays uniform
-
 import argparse
 import os
 import math
@@ -93,9 +84,9 @@ class ActionIDLock:
             self.current_id = best_id
         return self.current_id
 
-# ----------------------------
+
 # Main processing
-# ----------------------------
+
 
 def process_video(
     in_path,
@@ -221,9 +212,9 @@ def process_video(
     cap.release()
     out.release()
 
-# ----------------------------
-# CLI
-# ----------------------------
+
+# Cli
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -290,3 +281,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+##python soccer_tracker.py --video test2.mp4
